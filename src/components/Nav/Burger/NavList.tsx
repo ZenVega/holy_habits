@@ -14,7 +14,7 @@ const NavList = ({ open, closeMenu }: props) => {
     <ul css={[styles.container, open ? styles.visible : styles.hidden]}>
       {navItems.map((item) => (
         <li key={item.id} onClick={closeMenu}>
-          <Link css={styles.link} key={item.id} href={"#" + item.id}>
+          <Link css={styles.link} key={item.id} href={item.href}>
             {item.label}
           </Link>
         </li>

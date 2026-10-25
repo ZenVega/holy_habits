@@ -16,7 +16,7 @@ const NavBar = () => {
       ]}
     >
       {navItems.map((item) => (
-        <Link css={styles.link} key={item.id} href={"#" + item.id}>
+        <Link css={styles.link} key={item.id} href={item.href}>
           {item.label}
         </Link>
       ))}
