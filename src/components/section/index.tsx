@@ -36,14 +36,27 @@ const Chapter = ({
         {!hideTitle && <h2 css={styles.heading}>{content.title}</h2>}
         {hasImage && (
           <div css={[styles.imageColumn, index % 2 && styles.orderLast]}>
-            <div css={styles.imageWrapper}>
-              <Image
-                src={content.image!.src}
-                fill={true}
-                alt={content.image!.alt || ""}
-                style={{ objectFit: "cover" }}
-              />
-            </div>
+            {content.image!.uncropped ? (
+              <div css={[styles.imageWrapper, styles.imageWrapperUncropped]}>
+                <Image
+                  src={content.image!.src}
+                  width={0}
+                  height={0}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={content.image!.alt || ""}
+                  style={{ width: "100%", height: "auto", display: "block" }}
+                />
+              </div>
+            ) : (
+              <div css={styles.imageWrapper}>
+                <Image
+                  src={content.image!.src}
+                  fill={true}
+                  alt={content.image!.alt || ""}
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+            )}
           </div>
         )}
         <div css={styles.textWrapper}>
@@ -134,6 +147,9 @@ export const styles = {
     borderRadius: 12,
     overflow: "hidden",
     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.08)",
+  }),
+  imageWrapperUncropped: css({
+    aspectRatio: "auto",
   }),
   textWrapper: css({
     maxWidth: "600px",

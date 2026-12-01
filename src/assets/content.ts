@@ -17,6 +17,9 @@ export type CtaType = {
 export type ImageType = {
   src: string;
   alt?: string;
+  // Show the whole image at its natural aspect ratio instead of cropping it
+  // to the default 3:4 frame.
+  uncropped?: boolean;
 };
 
 export type SectionId =
@@ -83,6 +86,7 @@ export const content: Record<SectionId, SectionType> = {
     image: {
       src: "/images/fotos/move.PNG",
       alt: "MOVE! Simple can be beautiful",
+      uncropped: true,
     },
     blocks: [
       "Mit MOVE! Simple can be beautiful wird es leicht, Bewegung in deinen Alltag zu integrieren.",
