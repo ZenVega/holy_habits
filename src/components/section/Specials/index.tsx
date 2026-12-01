@@ -7,22 +7,36 @@ import { colors } from "@/styles/colors";
 import { css } from "@emotion/react";
 import { styles as chapterStyles } from "@/components/section";
 
-const images = [
-  { src: "/images/fotos/specials_1.PNG", alt: "special offer" },
-  { src: "/images/fotos/specials_2.PNG", alt: "special offer" },
-  { src: "/images/fotos/specials_3.PNG", alt: "special offer" },
-  { src: "/images/fotos/specials_4.jpg", alt: "special offer" },
-  { src: "/images/fotos/specials_5.jpg", alt: "special offer" },
-  { src: "/images/fotos/specials_6.jpg", alt: "special offer" },
+type Special = {
+  src: string;
+  alt: string;
+  // Optional: where a click on the image should go (opens in a new tab).
+  href?: string;
+};
+
+// To add a special: put the image in public/images/fotos/ and add an entry
+// here. Add `href` to make the image clickable.
+const images: Special[] = [
+  {
+    src: "/images/fotos/specials_1.PNG",
+    alt: "special offer",
+    href: "https://www.instagram.com/p/DgSVR2nNWDh/",
+  },
 ];
 
-const Specials = ({ index }: { index: number }) => {
+type SpecialsProps = {
+  index: number;
+  title?: string;
+};
+
+const Specials = ({ index, title = "Specials" }: SpecialsProps) => {
   const [current, setCurrent] = useState(0);
 
   const go = (delta: number) =>
     setCurrent((prev) => (prev + delta + images.length) % images.length);
 
   const image = images[current];
+  const hasMultiple = images.length > 1;
 
   return (
     <section
@@ -33,37 +47,56 @@ const Specials = ({ index }: { index: number }) => {
       id="specials"
     >
       <div css={styles.wrapper}>
-        <h2 css={chapterStyles.heading}>Specials</h2>
+        <h2 css={chapterStyles.heading}>{title}</h2>
         <div css={styles.carousel}>
-          <button
-            type="button"
-            css={[styles.chevron, styles.chevronLeft]}
-            onClick={() => go(-1)}
-            aria-label="Previous image"
-          >
-            <Chevron direction="left" />
-          </button>
-          <div css={styles.imageWrapper}>
-            <Image
-              src={image.src}
-              fill={true}
-              alt={image.alt}
-              style={{ objectFit: "cover" }}
-            />
-          </div>
-          <button
-            type="button"
-            css={[styles.chevron, styles.chevronRight]}
-            onClick={() => go(1)}
-            aria-label="Next image"
-          >
-            <Chevron direction="right" />
-          </button>
+          {hasMultiple && (
+            <button
+              type="button"
+              css={[styles.chevron, styles.chevronLeft]}
+              onClick={() => go(-1)}
+              aria-label="Previous image"
+            >
+              <Chevron direction="left" />
+            </button>
+          )}
+          {image.href ? (
+            <a
+              css={[styles.imageWrapper, styles.imageLink]}
+              href={image.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SpecialImage image={image} />
+            </a>
+          ) : (
+            <div css={styles.imageWrapper}>
+              <SpecialImage image={image} />
+            </div>
+          )}
+          {hasMultiple && (
+            <button
+              type="button"
+              css={[styles.chevron, styles.chevronRight]}
+              onClick={() => go(1)}
+              aria-label="Next image"
+            >
+              <Chevron direction="right" />
+            </button>
+          )}
         </div>
       </div>
     </section>
   );
 };
+
+const SpecialImage = ({ image }: { image: Special }) => (
+  <Image
+    src={image.src}
+    fill={true}
+    alt={image.alt}
+    style={{ objectFit: "cover" }}
+  />
+);
 
 const Chevron = ({ direction }: { direction: "left" | "right" }) => (
   <svg
@@ -116,6 +149,14 @@ const styles = {
     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.08)",
     "@media (min-width: 768px)": {
       maxWidth: 480,
+    },
+  }),
+  imageLink: css({
+    display: "block",
+    transition: "transform 0.2s ease, box-shadow 0.2s ease",
+    "&:hover": {
+      transform: "translateY(-2px)",
+      boxShadow: "0 6px 24px rgba(0, 0, 0, 0.12)",
     },
   }),
   chevron: css({

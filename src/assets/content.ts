@@ -3,6 +3,15 @@ export type SectionType = {
   id: string;
   blocks: string[];
   image?: ImageType;
+  cta?: CtaType;
+};
+
+// A button shown below a section's text. Opens `href` in a new tab.
+export type CtaType = {
+  label: string;
+  href: string;
+  // Optional small text under the button.
+  note?: string;
 };
 
 export type ImageType = {
@@ -11,7 +20,7 @@ export type ImageType = {
 };
 
 export type SectionId =
-  "about" | "yoga" | "coaching" | "oils" | "offers" | "contact";
+  "about" | "yoga" | "coaching" | "oils" | "offers" | "move" | "contact";
 
 export const content: Record<SectionId, SectionType> = {
   about: {
@@ -65,8 +74,29 @@ export const content: Record<SectionId, SectionType> = {
     },
     blocks: [
       "To connect with our bodies is to learn<br/>to trust ourselves,<br/>and from that comes power.<br/>-Mirka Knast-",
-      "Ich unterrichte regelmäßig in verschiedenen Sportstudios in Diez und Elz. Wenn Du eine Probestunde besuchen möchtest, schreib mir gern.<br/>Darüber hinaus biete ich Einzelstunden an, die bei Dir zu Hause oder in einem der Studios stattfinden können.<br/>Wenn Du Yoga in der Tiefe kennenlernen möchtest, intensiv arbeiten oder ein bestimmtes Anliegen hast, sind Einzelstunden eine großartige Möglichkeit der Zusammenarbeit.<br/>60 min/ 95 EUR, 10er Karte 900 EUR<br/><br/>Holy Habits ist zertifiziert über die Prüfstelle für Prävention, sodass in diesem Rahmen auch Präventionskurse abgerechnet werden können.",
+      "Ich unterrichte regelmäßig in verschiedenen Sportstudios in Diez und Elz. Wenn Du eine Probestunde besuchen möchtest, <a href='mailto:nuria@holyhabits.club?subject=Probestunde'>schreib mir gern</a>.<br/>Darüber hinaus biete ich Einzelstunden an, die bei Dir zu Hause oder in einem der Studios stattfinden können.<br/>Wenn Du Yoga in der Tiefe kennenlernen möchtest, intensiv arbeiten oder ein bestimmtes Anliegen hast, sind Einzelstunden eine großartige Möglichkeit der Zusammenarbeit.<br/>60 min/ 95 EUR, 10er Karte 900 EUR<br/><br/>Holy Habits ist zertifiziert über die Prüfstelle für Prävention, sodass in diesem Rahmen auch Präventionskurse abgerechnet werden können.",
     ],
+  },
+  move: {
+    title: "MOVE! Simple can be beautiful",
+    id: "move",
+    image: {
+      src: "/images/fotos/move.PNG",
+      alt: "MOVE! Simple can be beautiful",
+    },
+    blocks: [
+      "Mit MOVE! Simple can be beautiful wird es leicht, Bewegung in deinen Alltag zu integrieren.",
+      "Fünf kompakte Videos, einfach zu üben für jedes Level.",
+      "Du übst ganz in deinem eigenen Tempo, entsprechend Deiner Bedürfnisse – einzeln oder nacheinander.",
+      "Ein kurzer Energy-Booster, eine kleine Auszeit oder eine ausgiebigere Praxis: Du entscheidest, was dir gerade guttut.",
+      "Als Bonus gibt es die Desk Therapy: eine kurze Sequenz, die deinen Schulter- und Nackenbereich entspannt und mobilisiert.",
+      "So kann Schritt für Schritt eine Routine entstehen, die sich gut anfühlt und zu dir passt: dein HOLY HABIT.",
+    ],
+    cta: {
+      label: "Mit PayPal bezahlen",
+      href: "https://www.paypal.com/ncp/payment/5TSV47ZPR2L54",
+      note: "Im Anschluss erhältst du den Link zu deinen Videos.",
+    },
   },
   contact: {
     title: "Contact & Impressum",

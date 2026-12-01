@@ -11,9 +11,15 @@ type props = {
   styles?: SerializedStyles;
   index: number;
   key: SectionId;
+  hideTitle?: boolean;
 };
 
-const Chapter = ({ content, styles: propStyles, index }: props) => {
+const Chapter = ({
+  content,
+  styles: propStyles,
+  index,
+  hideTitle,
+}: props) => {
   const hasImage = !!content.image;
   return (
     <section
@@ -27,7 +33,7 @@ const Chapter = ({ content, styles: propStyles, index }: props) => {
       <div
         css={[styles.contentWrapper, !hasImage && styles.contentWrapperNoImage]}
       >
-        <h2 css={styles.heading}>{content.title}</h2>
+        {!hideTitle && <h2 css={styles.heading}>{content.title}</h2>}
         {hasImage && (
           <div css={[styles.imageColumn, index % 2 && styles.orderLast]}>
             <div css={styles.imageWrapper}>
@@ -48,6 +54,21 @@ const Chapter = ({ content, styles: propStyles, index }: props) => {
               dangerouslySetInnerHTML={{ __html: block }}
             />
           ))}
+          {content.cta && (
+            <div css={styles.cta}>
+              <a
+                css={styles.ctaButton}
+                href={content.cta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {content.cta.label}
+              </a>
+              {content.cta.note && (
+                <p css={styles.ctaNote}>{content.cta.note}</p>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -123,6 +144,43 @@ export const styles = {
   }),
   text: css({
     paddingBottom: 16,
+    // Links inside content blocks (Tailwind's reset makes them look like
+    // plain text otherwise).
+    "& a": {
+      color: colors.orange,
+      fontWeight: 600,
+      textDecoration: "underline",
+      textUnderlineOffset: 3,
+      transition: "opacity 0.2s ease",
+    },
+    "& a:hover": {
+      opacity: 0.75,
+    },
+  }),
+  cta: css({
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "0.75rem",
+    paddingTop: 8,
+  }),
+  ctaButton: css({
+    display: "inline-block",
+    background: colors.text,
+    color: "#fff",
+    borderRadius: 8,
+    padding: "12px 28px",
+    fontSize: 15,
+    fontWeight: 600,
+    letterSpacing: "0.02em",
+    transition: "opacity 0.2s ease",
+    "&:hover": {
+      opacity: 0.85,
+    },
+  }),
+  ctaNote: css({
+    fontSize: 14,
+    lineHeight: 1.6,
   }),
   orderLast: css({
     "@media (min-width: 768px)": {
