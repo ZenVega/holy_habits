@@ -94,6 +94,7 @@ export const content: Record<SectionId, SectionType> = {
       "Du übst ganz in deinem eigenen Tempo, entsprechend Deiner Bedürfnisse – einzeln oder nacheinander.",
       "Ein kurzer Energy-Booster, eine kleine Auszeit oder eine ausgiebigere Praxis: Du entscheidest, was dir gerade guttut.",
       "Als Bonus gibt es die Desk Therapy: eine kurze Sequenz, die deinen Schulter- und Nackenbereich entspannt und mobilisiert.",
+      "1. your daily dose of MOBILITY<br/>2. your daily dose of FLEXIBILITY<br/>3. your daily dose of STRENGTH<br/>4. your daily FLOW<br/>5. your daily dose of PEACE<br/><br/>Bonus: Desk Therapy",
       "So kann Schritt für Schritt eine Routine entstehen, die sich gut anfühlt und zu dir passt: dein HOLY HABIT.",
     ],
     cta: {
